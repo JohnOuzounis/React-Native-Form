@@ -1,71 +1,43 @@
-# Expo Router Example
+# React-Native-Form
 
-Use [`expo-router`](https://docs.expo.dev/router/introduction/) to build native navigation using files in the `app/` directory.
+The `Form` component is a flexible and reusable form builder for React Native applications. It allows the creation of forms using a set of options that define the various form elements, such as inputs, checkboxes, switches, dropdowns, and labels. The component is designed to handle references and retrieve form data efficiently.
 
-## 🚀 How to use
+## Installation
 
-```sh
-npx create-expo-app -e with-router
+You can install the `Form` component from the GitHub repository:
+
+```bash
+npm install https://github.com/JohnOuzounis/React-Native-Form.git
 ```
 
-## 📄 Adding Pages
+## Component Breakdown
 
-In `expo-router`, pages are created as files within the app/ directory. Each file corresponds to a different route in your application. Here's how you can add pages:
+`Form`
 
-1. Create a new file: Add a new file in the app/ directory, such as app/profile.js.
+- Props:
+  - options: An array of objects that define the structure and properties of the form elements.
+- Functionality:
+  - Uses the forwardRef to expose a getFormData method, which retrieves the values of all form elements.
+  - Each form element type (e.g., label, input, checkbox) is mapped to its corresponding component for rendering.
 
-2. Define your page component: Inside the newly created file, define your React component:
+### Supported Input Types
 
-```javascript
-import { View, Text } from "react-native";
+- label: Renders a label component.
+- text: Renders a text input.
+- checkbox: Renders a checkbox input.
+- switch: Renders a toggle switch.
+- dropdown: Renders a dropdown selector.
+- container: Wraps child components in a container.
 
-export default function Profile() {
-  return (
-    <View>
-      <Text>This is the Profile Page</Text>
-    </View>
-  );
-}
-```
+## Documentation
 
-3. Access the page: The new page can be accessed by navigating to /profile in your app, corresponding to the file path app/profile.js
+- [Container](./docs/Container.md)
+- [Label](./docs/Label.md)
+- [Input](./docs/Input.md)
+- [Checkbox](./docs/Checkbox.md)
+- [Switch](./docs/Switch.md)
+- [Dropdown](./docs/Dropdown.md)
 
-4. Nested routes: You can create nested routes by organizing files into subdirectories:
+## License
 
-   - For example, adding app/settings/profile.js will create a route accessible at /settings/profile
-
-### Dynamic Routes
-
-You can also create dynamic routes by using square brackets in the file name, like `app/[id].js`. This will allow dynamic parameters, such as `/123`, to be routed to this page.
-
-```javascript
-import { useRouter } from "expo-router";
-import { View, Text } from "react-native";
-
-export default function DynamicPage() {
-  const { params } = useRouter();
-  return (
-    <View>
-      <Text>Page ID: {params.id}</Text>
-    </View>
-  );
-}
-```
-
-## Constants
-
-You can organize constants in a separate file and reuse them across pages. This can be useful for storing configuration settings, static values, or route names.
-
-1. Create a constants file: For example, create `constants/constants.js` and define constants there
-
-```javascript
-export const API_URL = "https://api.example.com";
-export const PAGE_TITLES = {
-  home: "Home Page",
-  profile: "Profile Page",
-};
-```
-
-## 📝 Notes
-
-- [Expo Router: Docs](https://docs.expo.dev/router/introduction/)
+This project is **unlicensed**. You are free to use, modify, and distribute the code without any restrictions.
