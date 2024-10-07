@@ -1,7 +1,7 @@
 {
   "name": "react-native-form",
   "version": "1.0.0",
-  "main": "expo-router/entry",
+  "main": "./components/Form.js",
   "scripts": {
     "build": "powershell -ExecutionPolicy Bypass -Command \"eas build -p android --profile production\"",
     "start": "expo start"
@@ -28,7 +28,7 @@
   "devDependencies": {
     "@babel/core": "^7.20.0"
   },
-  "private": true,
+  "private": false,
   "keywords": [
     "react-native",
     "form"
