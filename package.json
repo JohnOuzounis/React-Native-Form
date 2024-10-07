@@ -1,7 +1,7 @@
 {
   "name": "react-native-form",
-  "version": "1.0.0",
-  "main": "./components/Form.js",
+  "version": "1.0.1",
+  "main": "./src/components/Form.js",
   "scripts": {
     "build": "powershell -ExecutionPolicy Bypass -Command \"eas build -p android --profile production\"",
     "start": "expo start"
@@ -40,9 +40,9 @@
     "url": "https://github.com/JohnOuzounis/React-Native-Form.git"
   },
   "files": [
-    "./components"
+    "src/components"
   ],
   "exports": {
-    ".": "./components/Form.js"
+    ".": "./src/components/Form.js"
   }
 }
