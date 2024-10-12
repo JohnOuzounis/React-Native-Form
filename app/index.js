@@ -10,22 +10,23 @@ const styles = StyleSheet.create({
   },
   formContainer: {
     marginBottom: 20,
-    flexDirection: "row", // Set direction to row for horizontal alignment
-    alignItems: "center", // Center align items vertically
+    backgroundColor: "red",
+
+    display: "flex",
+    flexDirection: "row",
+    alignItems: "flex-start",
+    paddingHorizontal: 20,
+    width: "100%",
   },
   label: {
-    marginRight: 10, // Space between label and input
+    marginRight: 10,
     fontSize: 16,
   },
-  input: {
-    borderWidth: 1,
-    borderColor: "gray",
-    padding: 10,
-    borderRadius: 5,
+  title: {
+    marginRight: 10,
     fontSize: 16,
-    backgroundColor: "white",
-    flex: 1, // Allow input to take up available space
   },
+  input: {},
 });
 
 export default function App() {
@@ -33,8 +34,10 @@ export default function App() {
 
   const handleSubmit = () => {
     if (formRef.current) {
-      const formData = formRef.current.getFormData();
-      console.log(formData);
+      try {
+        const formData = formRef.current.getFormData();
+        console.log(formData);
+      } catch (error) {}
     }
   };
 
@@ -43,16 +46,19 @@ export default function App() {
       type: "container",
       style: styles.formContainer,
       children: [
-        {
-          type: "label",
-          label: "Name: ",
-          style: styles.label,
-        },
+        // {
+        //   type: "label",
+        //   label: "Name: ",
+        //   style: styles.label,
+        // },
         {
           type: "text",
           name: "input",
+          title: "Name",
           placeholder: "myinput",
-          style: styles.input,
+          required: true,
+          validators: ["required"],
+          styles,
         },
       ],
     },
@@ -66,9 +72,15 @@ export default function App() {
     },
   ];
 
+  const validators = {
+    required: (value) => {
+      if (!value) return "Value cannot be null";
+    },
+  };
+
   return (
     <View style={styles.container}>
-      <Form ref={formRef} options={options} />
+      <Form ref={formRef} options={options} validators={validators} />
       <Button title="Submit" onPress={handleSubmit} />
     </View>
   );
