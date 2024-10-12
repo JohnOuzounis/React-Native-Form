@@ -8,9 +8,13 @@ The `Dropdown` component accepts the following props:
 
 - **`name`** (required): A string that serves as the identifier for the dropdown. It is used for accessibility purposes and should be unique within the form.
 
+- **`title`**: The label displayed above the field.
+
+- **`required`**: if true displays a `*` next to label.
+
 - **`items`** (required): An array of objects representing the available options for selection. Each object should contain at least a `label` and a `value` property.
 
-- **`style`**: An object to apply styles. Is should contain the following keys `inputAndroid`, `inputIOS`, `iconContainer`.
+- **`styles`**: An object to apply styles. Is should contain the following keys `title`, `picker`, and picker should contain `inputAndroid`, `inputIOS`, `iconContainer`.
 
 - **`placeholder`**: A string.
 
