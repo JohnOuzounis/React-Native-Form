@@ -1,8 +1,28 @@
 import React, { forwardRef, useImperativeHandle, useState } from "react";
 import CheckBox from "expo-checkbox";
+import { View, Text, StyleSheet } from "react-native";
 
-const __Checkbox = forwardRef(({ props }, ref) => {
+const defaultStyle = StyleSheet.create({
+  container: {
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "flex-start",
+    alignItems: "flex-start",
+    padding: 0,
+    width: "100%",
+    backgroundColor: "yellow",
+  },
+  label: {
+    flexDirection: "row",
+    alignItems: "center",
+    alignSelf: "stretch",
+    gap: 10,
+  },
+});
+
+const __Checkbox = forwardRef(({ title, styles, ...props }, ref) => {
   const [checked, setChecked] = useState(false);
+  const [errorMessage, setErrorMessage] = useState(null);
 
   useImperativeHandle(ref, () => ({
     getValue() {
@@ -11,14 +31,23 @@ const __Checkbox = forwardRef(({ props }, ref) => {
     setValue(value) {
       setChecked(value);
     },
+    setError(message) {
+      setErrorMessage(message);
+    },
   }));
 
   return (
-    <CheckBox
-      value={checked}
-      onValueChange={(value) => setChecked(value)}
-      {...props}
-    />
+    <View style={defaultStyle.container}>
+      <View style={defaultStyle.label}>
+        {title && <Text style={styles?.title}>{title}</Text>}
+        <CheckBox
+          value={checked}
+          onValueChange={(value) => setChecked(value)}
+          {...props}
+        />
+      </View>
+      {errorMessage && <Text style={styles?.error}>{errorMessage}</Text>}
+    </View>
   );
 });
 
