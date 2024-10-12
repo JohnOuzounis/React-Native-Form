@@ -1,8 +1,32 @@
 import React, { useState, forwardRef, useImperativeHandle } from "react";
-import { TextInput } from "react-native";
+import { StyleSheet, TextInput, View, Text } from "react-native";
 
-const _Input = forwardRef(({ defaultValue = "", ...props }, ref) => {
-  const [value, setValue] = useState(defaultValue);
+const defaultStyle = StyleSheet.create({
+  container: {
+    flexDirection: "column",
+    justifyContent: "flex-start",
+    alignItems: "flex-start",
+    padding: 0,
+    flex: 1,
+  },
+  label: {
+    flexDirection: "row",
+    alignItems: "center",
+    alignSelf: "stretch",
+  },
+  input: {
+    alignSelf: "stretch",
+    backgroundColor: "white",
+    padding: 10,
+    borderWidth: 2,
+    borderColor: "#000000",
+    borderRadius: 10,
+  },
+});
+
+const _Input = forwardRef(({ title, styles, required, ...props }, ref) => {
+  const [value, setValue] = useState();
+  const [errorMessage, setErrorMessage] = useState(null);
 
   const handleChange = (text) => {
     setValue(text);
@@ -12,15 +36,27 @@ const _Input = forwardRef(({ defaultValue = "", ...props }, ref) => {
     getValue() {
       return value;
     },
+    setError(message) {
+      setErrorMessage(message);
+    },
   }));
 
   return (
-    <TextInput
-      value={value}
-      onChangeText={handleChange}
-      autoCorrect={false}
-      {...props}
-    />
+    <View style={defaultStyle.container}>
+      <View style={defaultStyle.label}>
+        {title && <Text style={styles?.title}>{title}</Text>}
+        {required && <Text style={styles?.title}>*</Text>}
+      </View>
+
+      <TextInput
+        value={value}
+        onChangeText={handleChange}
+        autoCorrect={false}
+        style={[defaultStyle.input, styles?.input]}
+        {...props}
+      />
+      {errorMessage && <Text style={styles?.error}>{errorMessage}</Text>}
+    </View>
   );
 });
 
