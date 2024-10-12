@@ -3,11 +3,12 @@ import { StyleSheet, TextInput, View, Text } from "react-native";
 
 const defaultStyle = StyleSheet.create({
   container: {
+    display: "flex",
     flexDirection: "column",
     justifyContent: "flex-start",
     alignItems: "flex-start",
+    alignSelf: "stretch",
     padding: 0,
-    flex: 1,
   },
   label: {
     flexDirection: "row",
@@ -52,7 +53,7 @@ const _Input = forwardRef(({ title, styles, required, ...props }, ref) => {
         value={value}
         onChangeText={handleChange}
         autoCorrect={false}
-        style={[defaultStyle.input, styles?.input]}
+        style={[defaultStyle.input]}
         {...props}
       />
       {errorMessage && <Text style={styles?.error}>{errorMessage}</Text>}
