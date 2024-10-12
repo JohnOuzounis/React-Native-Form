@@ -1,8 +1,10 @@
 import React, { forwardRef, useImperativeHandle, useState } from "react";
-import { View, TouchableOpacity, StyleSheet } from "react-native";
+import { View, TouchableOpacity, StyleSheet, Text } from "react-native";
 
-const _Switch = forwardRef(({ styles }, ref) => {
+const _Switch = forwardRef(({ styles, title }, ref) => {
   const [isEnabled, setIsEnabled] = useState(false);
+  const [errorMessage, setErrorMessage] = useState(null);
+
   const styleToApply = styles ?? _styles;
 
   useImperativeHandle(ref, () => ({
@@ -12,25 +14,35 @@ const _Switch = forwardRef(({ styles }, ref) => {
     setValue(value) {
       setIsEnabled(value);
     },
+    setError(message) {
+      setErrorMessage(message);
+    },
   }));
 
   const toggleSwitch = () => setIsEnabled((previousState) => !previousState);
 
   return (
-    <TouchableOpacity
-      style={[
-        styleToApply.switch,
-        isEnabled ? styleToApply.switchOn : styleToApply.switchOff,
-      ]}
-      onPress={toggleSwitch}
-    >
-      <View
-        style={[
-          styleToApply.circle,
-          isEnabled ? styleToApply.circleOn : styleToApply.circleOff,
-        ]}
-      />
-    </TouchableOpacity>
+    <View style={defaultStyle.container}>
+      <View style={defaultStyle.label}>
+        {title && <Text style={styles?.title}>{title}</Text>}
+
+        <TouchableOpacity
+          style={[
+            styleToApply.switch,
+            isEnabled ? styleToApply.switchOn : styleToApply.switchOff,
+          ]}
+          onPress={toggleSwitch}
+        >
+          <View
+            style={[
+              styleToApply.circle,
+              isEnabled ? styleToApply.circleOn : styleToApply.circleOff,
+            ]}
+          />
+        </TouchableOpacity>
+      </View>
+      {errorMessage && <Text style={styles?.error}>{errorMessage}</Text>}
+    </View>
   );
 });
 
@@ -61,6 +73,24 @@ const _styles = StyleSheet.create({
   },
   circleOff: {
     left: 0,
+  },
+});
+
+const defaultStyle = StyleSheet.create({
+  container: {
+    display: "flex",
+    flexDirection: "column",
+    justifyContent: "flex-start",
+    alignItems: "flex-start",
+    padding: 0,
+    width: "100%",
+    backgroundColor: "yellow",
+  },
+  label: {
+    flexDirection: "row",
+    alignItems: "center",
+    alignSelf: "stretch",
+    gap: 10,
   },
 });
 
