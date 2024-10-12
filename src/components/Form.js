@@ -1,4 +1,4 @@
-import { forwardRef, useRef, useImperativeHandle } from "react";
+import { forwardRef, useRef, useImperativeHandle, useState } from "react";
 import { View } from "react-native";
 
 import Input from "./inputs/Input";
@@ -17,14 +17,28 @@ const map = {
   container: (option, index, setRef) => Container(map, option, index, setRef),
 };
 
-const Form = forwardRef(({ options }, ref) => {
+const Form = forwardRef(({ options, validators }, ref) => {
   const inputRefs = useRef({});
+  const inputOptions = useState([]);
 
   useImperativeHandle(ref, () => ({
     getFormData() {
       const formData = {};
       Object.keys(inputRefs.current).forEach((name) => {
-        formData[name] = inputRefs.current[name]?.getValue();
+        const inputValue = inputRefs.current[name]?.getValue();
+        const option = inputOptions.find((opt) => opt.name === name);
+
+        if (option && option.validators) {
+          option.validators.forEach((validator) => {
+            const errorMessage = validators[validator](inputValue);
+            if (errorMessage) {
+              inputRefs.current[name]?.setError(errorMessage);
+              throw new Error(errorMessage);
+            }
+          });
+        } else {
+          formData[name] = inputValue;
+        }
       });
       return formData;
     },
@@ -35,11 +49,10 @@ const Form = forwardRef(({ options }, ref) => {
       {options.map((option, index) => {
         const Component = map[option.type];
         return Component
-          ? Component(
-              option,
-              index,
-              (option, el) => (inputRefs.current[option.name] = el)
-            )
+          ? Component(option, index, (option, el) => {
+              inputOptions.push(option);
+              return (inputRefs.current[option.name] = el);
+            })
           : null;
       })}
     </View>
