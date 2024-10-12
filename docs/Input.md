@@ -12,7 +12,9 @@ The `Input` component accepts the following props:
 
 - **`required`**: if true displays a `*` next to label.
 
-- **`...props`**: Any additional props to customize the input, such as `placeholder`, `style`, `defaultValue` or `secureTextEntry`.
+- **`styles`**: An object to apply styles. Is should contain the following keys `title`, `check`, `error`.
+
+- **`...props`**: Any additional props to customize the input, such as `placeholder`, `defaultValue` or `secureTextEntry`.
 
 ## Usage in Form Component
 

@@ -11,7 +11,7 @@ The `Switch` component accepts the following props:
 - **`title`**: The label displayed next to the field.
 
 - **`styles`**: An optional object to customize the styles of the switch.
-  The styles prop is expected to be an object that can contain any of the following keys:
+  The styles prop is expected to be an object that can contain `title`, `error` as well as any of the following keys:
 
   1.  switch:
 

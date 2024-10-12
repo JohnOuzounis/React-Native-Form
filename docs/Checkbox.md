@@ -10,7 +10,9 @@ The `Checkbox` component accepts the following props:
 
 - **`title`**: The label displayed next to the field.
 
-- **`...props`**: Any additional props to customize the checkbox, such as `disabled`, `style`, or `color`.
+- **`styles`**: An object to apply styles. Is should contain the following keys `title`, `check`, `error`.
+
+- **`...props`**: Any additional props to customize the checkbox, such as `disabled`, or `color`.
 
 ## Usage
 
