@@ -8,6 +8,8 @@ The `Switch` component accepts the following props:
 
 - **`name`** (required): A string that serves as the identifier for the switch. It is used for accessibility purposes and should be unique within the form.
 
+- **`title`**: The label displayed next to the field.
+
 - **`styles`**: An optional object to customize the styles of the switch.
   The styles prop is expected to be an object that can contain any of the following keys:
 

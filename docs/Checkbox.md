@@ -7,6 +7,9 @@ The `Checkbox` component is a customizable checkbox input that allows users to m
 The `Checkbox` component accepts the following props:
 
 - **`name`** (required): A string that serves as the identifier for the checkbox. It is used for accessibility purposes and should be unique within the form.
+
+- **`title`**: The label displayed next to the field.
+
 - **`...props`**: Any additional props to customize the checkbox, such as `disabled`, `style`, or `color`.
 
 ## Usage
