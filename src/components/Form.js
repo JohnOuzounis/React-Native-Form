@@ -19,27 +19,33 @@ const map = {
 
 const Form = forwardRef(({ options, validators }, ref) => {
   const inputRefs = useRef({});
-  const inputOptions = useState([]);
+  const [inputOptions, setInputOptions] = useState([]);
 
   useImperativeHandle(ref, () => ({
     getFormData() {
       const formData = {};
+      let hasError = false;
+
       Object.keys(inputRefs.current).forEach((name) => {
         const inputValue = inputRefs.current[name]?.getValue();
         const option = inputOptions.find((opt) => opt.name === name);
+
+        formData[name] = inputValue;
 
         if (option && option.validators) {
           option.validators.forEach((validator) => {
             const errorMessage = validators[validator](inputValue);
             if (errorMessage) {
               inputRefs.current[name]?.setError(errorMessage);
-              throw new Error(errorMessage);
+              hasError = true;
             }
           });
-        } else {
-          formData[name] = inputValue;
         }
       });
+
+      if (hasError) {
+        throw new Error("Invalid Form");
+      }
       return formData;
     },
   }));
