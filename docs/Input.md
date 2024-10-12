@@ -8,9 +8,10 @@ The `Input` component accepts the following props:
 
 - **`name`** (required): A string that serves as the identifier for the input. It is used for accessibility purposes and should be unique within the form.
 
-- **`defaultValue`**: The initial value of the input field. Defaults to an empty string.
+- **`label`**: The label displayed above the field.
+- **`required`**: if true displays a `*` next to label.
 
-- **`...props`**: Any additional props to customize the input, such as `placeholder`, `style`, or `secureTextEntry`.
+- **`...props`**: Any additional props to customize the input, such as `placeholder`, `style`, `defaultValue` or `secureTextEntry`.
 
 ## Usage in Form Component
 

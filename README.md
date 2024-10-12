@@ -15,7 +15,9 @@ npm install https://github.com/JohnOuzounis/React-Native-Form.git
 `Form`
 
 - Props:
-  - options: An array of objects that define the structure and properties of the form elements.
+  - `options`: An array of objects that define the structure and properties of the form elements.
+  - `validators`: An object with functions that take an argument and return `null` if it's valid or an error message.
+    - Each option can declare a `validators` array that contains keys of the validators object. If an option is invalid an error is thrown.
 - Functionality:
   - Uses the forwardRef to expose a getFormData method, which retrieves the values of all form elements.
   - Each form element type (e.g., label, input, checkbox) is mapped to its corresponding component for rendering.
