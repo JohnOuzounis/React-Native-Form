@@ -10,7 +10,6 @@ const defaultStyle = StyleSheet.create({
     alignItems: "flex-start",
     padding: 0,
     width: "100%",
-    backgroundColor: "yellow",
   },
   label: {
     flexDirection: "row",
@@ -43,6 +42,7 @@ const __Checkbox = forwardRef(({ title, styles, ...props }, ref) => {
         <CheckBox
           value={checked}
           onValueChange={(value) => setChecked(value)}
+          style={styles?.check}
           {...props}
         />
       </View>

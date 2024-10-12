@@ -84,7 +84,6 @@ const defaultStyle = StyleSheet.create({
     alignItems: "flex-start",
     padding: 0,
     width: "100%",
-    backgroundColor: "yellow",
   },
   label: {
     flexDirection: "row",
