@@ -14,7 +14,7 @@ The `Input` component accepts the following props:
 
 - **`styles`**: An object to apply styles. Is should contain the following keys `label`, `input`, `error`.
 
-- **`...props`**: Any additional props to customize the input, such as `placeholder`, `defaultValue` or `secureTextEntry`.
+- **`...props`**: Any additional props to customize the input, such as `placeholder`, `multiline`, `defaultValue` or `secureTextEntry`.
 
 ## Usage in Form Component
 
