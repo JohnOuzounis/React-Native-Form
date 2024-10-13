@@ -4,9 +4,9 @@ import Form from "../src/components/Form";
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1, // Use flex to occupy full height and allow proper alignment
+    flex: 1,
     padding: 20,
-    backgroundColor: "#f0f0f0", // Light gray background for contrast
+    backgroundColor: "#f0f0f0",
   },
   formContainer: {
     marginBottom: 20,
@@ -19,15 +19,22 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     width: "100%",
   },
-  label: {
-    marginRight: 10,
-    fontSize: 16,
+  input: {
+    title: {
+      marginRight: 10,
+      fontSize: 16,
+    },
+    input: {
+      height: 50,
+      borderColor: "#ccc",
+      borderWidth: 1,
+      borderRadius: 5,
+      paddingHorizontal: 10,
+      marginBottom: 20,
+      fontSize: 16,
+      backgroundColor: "#fff",
+    },
   },
-  title: {
-    marginRight: 10,
-    fontSize: 16,
-  },
-  input: {},
 });
 
 export default function App() {
@@ -44,38 +51,13 @@ export default function App() {
 
   const options = [
     {
-      type: "container",
-      style: styles.formContainer,
-      children: [
-        // {
-        //   type: "label",
-        //   label: "Name: ",
-        //   style: styles.label,
-        // },
-        {
-          type: "text",
-          name: "input",
-          title: "Name",
-          placeholder: "myinput",
-          required: true,
-          validators: ["required"],
-          styles,
-        },
-        {
-          type: "checkbox",
-          name: "check",
-          title: "Check",
-          validators: ["required"],
-        },
-      ],
-    },
-    { type: "switch", name: "switch", title: "swit" },
-    {
-      type: "dropdown",
-      name: "drop",
-      title: "drop",
-      placeholder: "My placeholder",
-      items: [{ label: "My Option", value: "option" }],
+      type: "text",
+      name: "input",
+      title: "Name",
+      placeholder: "myinput",
+      required: true,
+      validators: ["required"],
+      styles: styles.input,
     },
   ];
 

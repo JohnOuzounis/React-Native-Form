@@ -25,7 +25,7 @@ const defaultStyle = StyleSheet.create({
   },
 });
 
-const _Input = forwardRef(({ title, styles, required, ...props }, ref) => {
+const _Input = forwardRef(({ label, styles, required, ...props }, ref) => {
   const [value, setValue] = useState();
   const [errorMessage, setErrorMessage] = useState(null);
 
@@ -45,15 +45,15 @@ const _Input = forwardRef(({ title, styles, required, ...props }, ref) => {
   return (
     <View style={defaultStyle.container}>
       <View style={defaultStyle.label}>
-        {title && <Text style={styles?.title}>{title}</Text>}
-        {required && <Text style={styles?.title}>*</Text>}
+        {label && <Text style={styles?.label}>{label}</Text>}
+        {required && <Text style={styles?.label}>*</Text>}
       </View>
 
       <TextInput
         value={value}
         onChangeText={handleChange}
         autoCorrect={false}
-        style={[defaultStyle.input]}
+        style={[defaultStyle.input, styles?.input]}
         {...props}
       />
       {errorMessage && <Text style={styles?.error}>{errorMessage}</Text>}
