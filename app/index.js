@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
     width: "100%",
   },
   input: {
-    title: {
+    label: {
       marginRight: 10,
       fontSize: 16,
     },
