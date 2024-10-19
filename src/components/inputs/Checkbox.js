@@ -19,37 +19,39 @@ const defaultStyle = StyleSheet.create({
   },
 });
 
-const __Checkbox = forwardRef(({ title, styles, ...props }, ref) => {
-  const [checked, setChecked] = useState(false);
-  const [errorMessage, setErrorMessage] = useState(null);
+const __Checkbox = forwardRef(
+  ({ title, styles, defaultValue, ...props }, ref) => {
+    const [checked, setChecked] = useState(defaultValue ?? false);
+    const [errorMessage, setErrorMessage] = useState(null);
 
-  useImperativeHandle(ref, () => ({
-    getValue() {
-      return checked;
-    },
-    setValue(value) {
-      setChecked(value);
-    },
-    setError(message) {
-      setErrorMessage(message);
-    },
-  }));
+    useImperativeHandle(ref, () => ({
+      getValue() {
+        return checked;
+      },
+      setValue(value) {
+        setChecked(value);
+      },
+      setError(message) {
+        setErrorMessage(message);
+      },
+    }));
 
-  return (
-    <View style={defaultStyle.container}>
-      <View style={defaultStyle.label}>
-        {title && <Text style={styles?.title}>{title}</Text>}
-        <CheckBox
-          value={checked}
-          onValueChange={(value) => setChecked(value)}
-          style={styles?.check}
-          {...props}
-        />
+    return (
+      <View style={defaultStyle.container}>
+        <View style={defaultStyle.label}>
+          {title && <Text style={styles?.title}>{title}</Text>}
+          <CheckBox
+            value={checked}
+            onValueChange={(value) => setChecked(value)}
+            style={styles?.check}
+            {...props}
+          />
+        </View>
+        {errorMessage && <Text style={styles?.error}>{errorMessage}</Text>}
       </View>
-      {errorMessage && <Text style={styles?.error}>{errorMessage}</Text>}
-    </View>
-  );
-});
+    );
+  }
+);
 
 const _Checkbox = (option, index, setRef) => (
   <__Checkbox key={index} ref={(el) => setRef(option, el)} {...option} />

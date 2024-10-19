@@ -39,8 +39,8 @@ const pickerStyles = StyleSheet.create({
 });
 
 const _Dropdown = forwardRef(
-  ({ placeholder, title, required, styles, ...props }, ref) => {
-    const [selectedValue, setSelectedValue] = useState(null);
+  ({ placeholder, title, required, styles, defaultValue, ...props }, ref) => {
+    const [selectedValue, setSelectedValue] = useState(defaultValue ?? null);
     const [errorMessage, setErrorMessage] = useState(null);
 
     const handleChange = (text) => {

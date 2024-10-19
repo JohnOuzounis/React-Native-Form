@@ -1,8 +1,8 @@
 import React, { forwardRef, useImperativeHandle, useState } from "react";
 import { View, TouchableOpacity, StyleSheet, Text } from "react-native";
 
-const _Switch = forwardRef(({ styles, title }, ref) => {
-  const [isEnabled, setIsEnabled] = useState(false);
+const _Switch = forwardRef(({ styles, title, defaultValue }, ref) => {
+  const [isEnabled, setIsEnabled] = useState(defaultValue ?? false);
   const [errorMessage, setErrorMessage] = useState(null);
 
   const styleToApply = styles ?? _styles;

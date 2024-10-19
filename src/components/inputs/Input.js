@@ -25,41 +25,44 @@ const defaultStyle = StyleSheet.create({
   },
 });
 
-const _Input = forwardRef(({ label, styles, required, ...props }, ref) => {
-  const [value, setValue] = useState();
-  const [errorMessage, setErrorMessage] = useState(null);
+const _Input = forwardRef(
+  ({ label, styles, required, defaultValue, ...props }, ref) => {
+    const [value, setValue] = useState(defaultValue);
+    const [errorMessage, setErrorMessage] = useState(null);
 
-  const handleChange = (text) => {
-    setValue(text);
-  };
+    const handleChange = (text) => {
+      setValue(text);
+    };
 
-  useImperativeHandle(ref, () => ({
-    getValue() {
-      return value;
-    },
-    setError(message) {
-      setErrorMessage(message);
-    },
-  }));
+    useImperativeHandle(ref, () => ({
+      getValue() {
+        return value;
+      },
+      setError(message) {
+        setErrorMessage(message);
+      },
+    }));
 
-  return (
-    <View style={defaultStyle.container}>
-      <View style={defaultStyle.label}>
-        {label && <Text style={styles?.label}>{label}</Text>}
-        {required && <Text style={styles?.label}>*</Text>}
+    return (
+      <View style={defaultStyle.container}>
+        <View style={defaultStyle.label}>
+          {label && <Text style={styles?.label}>{label}</Text>}
+          {required && <Text style={styles?.label}>*</Text>}
+        </View>
+
+        <TextInput
+          value={value}
+          onChangeText={handleChange}
+          autoCorrect={false}
+          defaultValue={defaultValue}
+          style={[defaultStyle.input, styles?.input]}
+          {...props}
+        />
+        {errorMessage && <Text style={styles?.error}>{errorMessage}</Text>}
       </View>
-
-      <TextInput
-        value={value}
-        onChangeText={handleChange}
-        autoCorrect={false}
-        style={[defaultStyle.input, styles?.input]}
-        {...props}
-      />
-      {errorMessage && <Text style={styles?.error}>{errorMessage}</Text>}
-    </View>
-  );
-});
+    );
+  }
+);
 
 const Input = (option, index, setRef) => (
   <_Input key={index} ref={(el) => setRef(option, el)} {...option} />
