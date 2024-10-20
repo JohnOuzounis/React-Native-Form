@@ -51,19 +51,29 @@ export default function App() {
 
   const options = [
     {
-      type: "text",
-      name: "input",
-      title: "Name",
-      placeholder: "myinput",
+      type: "multiselect",
+      name: "multi",
+      title: "Genre",
+      placeholder: "select genre",
+      options: ["Action", "Fantasy", "Isekai", "Horror"],
       required: true,
       validators: ["required"],
-      styles: styles.input,
+    },
+    {
+      type: "select",
+      name: "select",
+      title: "Genre",
+      placeholder: "select genre",
+      options: ["Action", "Fantasy", "Isekai", "Horror"],
+      required: true,
+      validators: ["required"],
     },
   ];
 
   const validators = {
     required: (value) => {
-      if (!value) return "Value cannot be null";
+      if (!value || (Array.isArray(value) && value.length <= 0))
+        return "Value cannot be null";
     },
   };
 
