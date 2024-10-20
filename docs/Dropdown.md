@@ -29,21 +29,6 @@ import React, { useRef } from "react";
 import { View, Button, StyleSheet } from "react-native";
 import Form from "../components/Form"; // Path to your Form component
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 20,
-    backgroundColor: "#f0f0f0",
-  },
-  dropdownContainer: {
-    marginBottom: 20,
-  },
-  label: {
-    marginBottom: 10,
-    fontSize: 16,
-  },
-});
-
 export default function App() {
   const formRef = useRef();
 
@@ -83,4 +68,19 @@ export default function App() {
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    padding: 20,
+    backgroundColor: "#f0f0f0",
+  },
+  dropdownContainer: {
+    marginBottom: 20,
+  },
+  label: {
+    marginBottom: 10,
+    fontSize: 16,
+  },
+});
 ```
