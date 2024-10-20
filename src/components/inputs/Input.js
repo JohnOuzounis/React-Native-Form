@@ -14,6 +14,7 @@ const defaultStyle = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     alignSelf: "stretch",
+    gap: 10,
   },
   input: {
     alignSelf: "stretch",

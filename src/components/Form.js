@@ -7,13 +7,15 @@ import Checkbox from "./inputs/Checkbox";
 import Switch from "./inputs/Switch";
 import Dropdown from "./inputs/Dropdown";
 import Container from "./Container";
+import MultiDropdown from "./inputs/MultiDropdown";
 
 const map = {
   label: Label,
   text: Input,
   checkbox: Checkbox,
   switch: Switch,
-  dropdown: Dropdown,
+  select: Dropdown,
+  multiselect: MultiDropdown,
   container: (option, index, setRef) => Container(map, option, index, setRef),
 };
 

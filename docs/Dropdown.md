@@ -12,7 +12,7 @@ The `Dropdown` component accepts the following props:
 
 - **`required`**: if true displays a `*` next to label.
 
-- **`items`** (required): An array of objects representing the available options for selection. Each object should contain at least a `label` and a `value` property.
+- **`options`** (required): An array of values representing the available options for selection.
 
 - **`styles`**: An object to apply styles. Is should contain the following keys `title`, `error`,`picker`, and picker should contain `inputAndroid`, `inputIOS`, `iconContainer`.
 

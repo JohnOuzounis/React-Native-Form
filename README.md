@@ -28,7 +28,8 @@ npm install https://github.com/JohnOuzounis/React-Native-Form.git
 - text: Renders a text input.
 - checkbox: Renders a checkbox input.
 - switch: Renders a toggle switch.
-- dropdown: Renders a dropdown selector.
+- select: Renders a dropdown selector.
+- multiselect: Renders a dropdown selector that allows for multiple selections.
 - container: Wraps child components in a container.
 
 ## Documentation
@@ -39,6 +40,7 @@ npm install https://github.com/JohnOuzounis/React-Native-Form.git
 - [Checkbox](./docs/Checkbox.md)
 - [Switch](./docs/Switch.md)
 - [Dropdown](./docs/Dropdown.md)
+- [MultiDropdown](./docs/MultiDropdown.md)
 
 ## License
 

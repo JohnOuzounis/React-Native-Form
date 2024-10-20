@@ -9,13 +9,13 @@ const defaultStyle = StyleSheet.create({
     justifyContent: "flex-start",
     alignItems: "flex-start",
     alignSelf: "stretch",
-    // backgroundColor: "red",
     padding: 0,
   },
   label: {
     flexDirection: "row",
     alignItems: "center",
     alignSelf: "stretch",
+    gap: 10,
   },
   input: {
     alignSelf: "stretch",
@@ -39,13 +39,19 @@ const pickerStyles = StyleSheet.create({
 });
 
 const _Dropdown = forwardRef(
-  ({ placeholder, title, required, styles, defaultValue, ...props }, ref) => {
+  (
+    { placeholder, title, required, styles, defaultValue, options, ...props },
+    ref
+  ) => {
     const [selectedValue, setSelectedValue] = useState(defaultValue ?? null);
     const [errorMessage, setErrorMessage] = useState(null);
 
     const handleChange = (text) => {
       setSelectedValue(text);
     };
+
+    const getItems = () =>
+      options.map((option) => ({ label: option, value: option }));
 
     useImperativeHandle(ref, () => ({
       getValue() {
@@ -68,6 +74,7 @@ const _Dropdown = forwardRef(
           value={selectedValue}
           placeholder={{ label: placeholder, value: null }}
           style={{ ...pickerStyles, ...styles?.picker }}
+          items={getItems()}
           {...props}
         />
         {errorMessage && <Text style={styles?.error}>{errorMessage}</Text>}
