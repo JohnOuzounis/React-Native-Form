@@ -1,4 +1,9 @@
-import React, { useState, forwardRef, useImperativeHandle } from "react";
+import React, {
+  useState,
+  forwardRef,
+  useImperativeHandle,
+  useEffect,
+} from "react";
 import RNPickerSelect from "react-native-picker-select";
 import { StyleSheet, View, Text } from "react-native";
 import { TouchableOpacity } from "react-native";
@@ -11,6 +16,10 @@ const _MultiDropdown = forwardRef(
   ) => {
     const [selectedValues, setSelectedValues] = useState(defaultValue ?? []);
     const [errorMessage, setErrorMessage] = useState(null);
+
+    useEffect(() => {
+      setSelectedValues(defaultValue ?? []);
+    }, [defaultValue]);
 
     const handleChange = (value) => {
       if (value && !selectedValues.includes(value)) {

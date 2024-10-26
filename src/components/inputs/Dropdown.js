@@ -1,4 +1,9 @@
-import React, { useState, forwardRef, useImperativeHandle } from "react";
+import React, {
+  useState,
+  forwardRef,
+  useImperativeHandle,
+  useEffect,
+} from "react";
 import RNPickerSelect from "react-native-picker-select";
 import { StyleSheet, View, Text } from "react-native";
 
@@ -45,6 +50,10 @@ const _Dropdown = forwardRef(
   ) => {
     const [selectedValue, setSelectedValue] = useState(defaultValue ?? null);
     const [errorMessage, setErrorMessage] = useState(null);
+
+    useEffect(() => {
+      setSelectedValue(defaultValue ?? null);
+    }, [defaultValue]);
 
     const handleChange = (text) => {
       setSelectedValue(text);

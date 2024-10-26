@@ -1,4 +1,10 @@
-import { forwardRef, useRef, useImperativeHandle, useState } from "react";
+import {
+  forwardRef,
+  useRef,
+  useImperativeHandle,
+  useState,
+  useEffect,
+} from "react";
 import { View } from "react-native";
 
 import Input from "./inputs/Input";
@@ -53,13 +59,19 @@ const Form = forwardRef(({ options, validators }, ref) => {
     },
   }));
 
+  useEffect(() => {
+    const filteredOptions = options?.filter(
+      (option) => option.type && !!map[option.type]
+    );
+    setInputOptions(filteredOptions);
+  }, [options]);
+
   return (
     <View>
-      {options.map((option, index) => {
+      {inputOptions.map((option, index) => {
         const Component = map[option.type];
         return Component
           ? Component(option, index, (option, el) => {
-              inputOptions.push(option);
               return (inputRefs.current[option.name] = el);
             })
           : null;

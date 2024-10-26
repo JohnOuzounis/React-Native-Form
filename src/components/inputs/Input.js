@@ -1,4 +1,9 @@
-import React, { useState, forwardRef, useImperativeHandle } from "react";
+import React, {
+  useState,
+  forwardRef,
+  useImperativeHandle,
+  useEffect,
+} from "react";
 import { StyleSheet, TextInput, View, Text } from "react-native";
 
 const defaultStyle = StyleSheet.create({
@@ -36,6 +41,10 @@ const _Input = forwardRef(
     const [value, setValue] = useState(String(defaultValue ?? ""));
     const [errorMessage, setErrorMessage] = useState(null);
 
+    useEffect(() => {
+      setValue(String(defaultValue ?? ""));
+    }, [defaultValue]);
+
     const handleChange = (text) => {
       setValue(String(text));
     };
@@ -60,7 +69,6 @@ const _Input = forwardRef(
           value={value}
           onChangeText={handleChange}
           autoCorrect={false}
-          defaultValue={String(defaultValue)}
           style={[defaultStyle.input, styles?.input]}
           keyboardType={type}
           {...props}

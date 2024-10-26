@@ -1,4 +1,9 @@
-import React, { forwardRef, useImperativeHandle, useState } from "react";
+import React, {
+  forwardRef,
+  useEffect,
+  useImperativeHandle,
+  useState,
+} from "react";
 import CheckBox from "expo-checkbox";
 import { View, Text, StyleSheet } from "react-native";
 
@@ -23,6 +28,10 @@ const __Checkbox = forwardRef(
   ({ title, styles, defaultValue, ...props }, ref) => {
     const [checked, setChecked] = useState(!!defaultValue);
     const [errorMessage, setErrorMessage] = useState(null);
+
+    useEffect(() => {
+      setChecked(!!defaultValue);
+    }, [defaultValue]);
 
     useImperativeHandle(ref, () => ({
       getValue() {

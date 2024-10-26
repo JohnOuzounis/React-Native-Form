@@ -1,4 +1,9 @@
-import React, { forwardRef, useImperativeHandle, useState } from "react";
+import React, {
+  forwardRef,
+  useEffect,
+  useImperativeHandle,
+  useState,
+} from "react";
 import { View, TouchableOpacity, StyleSheet, Text } from "react-native";
 
 const _Switch = forwardRef(({ styles = {}, title, defaultValue }, ref) => {
@@ -6,6 +11,10 @@ const _Switch = forwardRef(({ styles = {}, title, defaultValue }, ref) => {
   const [errorMessage, setErrorMessage] = useState(null);
 
   const styleToApply = { ..._styles, ...styles };
+
+  useEffect(() => {
+    setIsEnabled(!!defaultValue);
+  }, [defaultValue]);
 
   useImperativeHandle(ref, () => ({
     getValue() {

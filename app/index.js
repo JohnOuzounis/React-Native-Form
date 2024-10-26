@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { View, Button, StyleSheet } from "react-native";
 import Form from "../src/components/Form";
 
@@ -39,6 +39,7 @@ const styles = StyleSheet.create({
 
 export default function App() {
   const formRef = useRef();
+  const [defaultValue, setDefaultValue] = useState(123);
 
   const handleSubmit = () => {
     if (formRef.current) {
@@ -49,26 +50,38 @@ export default function App() {
     }
   };
 
-  const options = [
-    {
-      type: "multiselect",
-      name: "multi",
-      title: "Genre",
-      placeholder: "select genre",
-      options: ["Action", "Fantasy", "Isekai", "Horror"],
-      required: true,
-      validators: ["required"],
-    },
-    {
-      type: "select",
-      name: "select",
-      title: "Genre",
-      placeholder: "select genre",
-      options: ["Action", "Fantasy", "Isekai", "Horror"],
-      required: true,
-      validators: ["required"],
-    },
-  ];
+  const options = useMemo(
+    () => [
+      {
+        type: "multiselect",
+        name: "multi",
+        title: "Genre",
+        placeholder: "select genre",
+        options: ["Action", "Fantasy", "Isekai", "Horror"],
+      },
+      {
+        type: "select",
+        name: "select",
+        title: "Genre",
+        placeholder: "select genre",
+        options: ["Action", "Fantasy", "Isekai", "Horror"],
+      },
+      {
+        type: "number",
+        name: "name",
+        title: "asd",
+        defaultValue: defaultValue,
+      },
+    ],
+    [defaultValue]
+  );
+
+  useEffect(() => {
+    setTimeout(() => {
+      console.log("changed", defaultValue);
+      setDefaultValue(12333);
+    }, 2000);
+  }, []);
 
   const validators = {
     required: (value) => {
