@@ -9,7 +9,7 @@ const _MultiDropdown = forwardRef(
     { placeholder, title, required, defaultValue, styles, options, ...props },
     ref
   ) => {
-    const [selectedValues, setSelectedValues] = useState(defaultStyle ?? []);
+    const [selectedValues, setSelectedValues] = useState(defaultValue ?? []);
     const [errorMessage, setErrorMessage] = useState(null);
 
     const handleChange = (value) => {
