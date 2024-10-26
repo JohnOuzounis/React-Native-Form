@@ -33,7 +33,7 @@ const handlers = {
 
 const _Input = forwardRef(
   ({ title, styles, required, defaultValue, type, ...props }, ref) => {
-    const [value, setValue] = useState(String(defaultValue));
+    const [value, setValue] = useState(String(defaultValue ?? ""));
     const [errorMessage, setErrorMessage] = useState(null);
 
     const handleChange = (text) => {
