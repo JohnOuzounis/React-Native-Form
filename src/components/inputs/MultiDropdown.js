@@ -5,8 +5,11 @@ import { TouchableOpacity } from "react-native";
 import AntDesign from "@expo/vector-icons/AntDesign";
 
 const _MultiDropdown = forwardRef(
-  ({ placeholder, title, required, styles, options, ...props }, ref) => {
-    const [selectedValues, setSelectedValues] = useState([]);
+  (
+    { placeholder, title, required, defaultValue, styles, options, ...props },
+    ref
+  ) => {
+    const [selectedValues, setSelectedValues] = useState(defaultStyle ?? []);
     const [errorMessage, setErrorMessage] = useState(null);
 
     const handleChange = (value) => {
