@@ -55,9 +55,9 @@ const _MultiDropdown = forwardRef(
         />
 
         <View style={defaultStyle.options}>
-          {selectedValues.map((option) => (
+          {selectedValues.map((option, i) => (
             <Option
-              key={option}
+              key={i}
               option={option}
               onRemove={handleRemove}
               styles={styles?.option}
