@@ -21,7 +21,7 @@ const defaultStyle = StyleSheet.create({
 
 const __Checkbox = forwardRef(
   ({ title, styles, defaultValue, ...props }, ref) => {
-    const [checked, setChecked] = useState(defaultValue ?? false);
+    const [checked, setChecked] = useState(!!defaultValue);
     const [errorMessage, setErrorMessage] = useState(null);
 
     useImperativeHandle(ref, () => ({
