@@ -70,21 +70,12 @@ export default function App() {
 
   const options = [
     {
-      type: "container",
-      children: [
-        {
-          type: "label",
-          label: "Enable Notifications:",
-          style: styles.label,
-        },
-        {
-          type: "switch",
-          name: "notificationsSwitch",
-          styles: {
-            switchContainer: styles.switchContainer,
-          },
-        },
-      ],
+      type: "switch",
+      name: "notificationsSwitch",
+      title: "Enable Notifications:",
+      styles: {
+        switchContainer: styles.switchContainer,
+      },
     },
   ];
 

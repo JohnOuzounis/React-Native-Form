@@ -16,6 +16,8 @@ The `MultiDropdown` component accepts the following props:
 
 - **`options`** (required): An array of values representing the available items to be selected.
 
+- **`defaultValue`**: An array of initial values that must exist in options
+
 - **`...props`**: Any additional props to pass to the `RNPickerSelect` component, such as `disabled`.
 
 ## Methods
@@ -53,6 +55,7 @@ export default function App() {
       type: "multiselect",
       name: "fruitDropdown",
       title: "Fruits",
+      defaultValue: ["Apple"],
       options: ["Apple", "Banana", "Cherry", "Orange", "Mango"],
       placeholder: "Select fruits",
     },

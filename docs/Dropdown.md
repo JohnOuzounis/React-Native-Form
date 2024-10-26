@@ -41,23 +41,11 @@ export default function App() {
 
   const options = [
     {
-      type: "container",
-      children: [
-        {
-          type: "label",
-          label: "Select a Fruit:",
-          style: styles.label,
-        },
-        {
-          type: "dropdown",
-          name: "fruitDropdown",
-          items: [
-            { label: "Apple", value: "apple" },
-            { label: "Banana", value: "banana" },
-            { label: "Cherry", value: "cherry" },
-          ],
-        },
-      ],
+      type: "dropdown",
+      name: "fruitDropdown",
+      title: "Select a Fruit:",
+      items: ["Apple", "Banana", "Cherry"],
+      defaultValue: "Apple",
     },
   ];
 

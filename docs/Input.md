@@ -8,7 +8,7 @@ The `Input` component accepts the following props:
 
 - **`name`** (required): A string that serves as the identifier for the input. It is used for accessibility purposes and should be unique within the form.
 
-- **`label`**: The label displayed above the field.
+- **`title`**: The label displayed above the field.
 
 - **`required`**: if true displays a `*` next to label.
 
@@ -37,37 +37,20 @@ export default function App() {
 
   const options = [
     {
-      type: "container",
-      children: [
-        {
-          type: "label",
-          label: "Username:",
-          style: styles.label,
-        },
-        {
-          type: "input",
-          defaultValue: "",
-          placeholder: "Enter your username",
-          style: styles.input,
-        },
-      ],
+      type: "text",
+      title: "Username",
+      name: "username",
+      defaultValue: "",
+      placeholder: "Enter your username",
+      style: styles.input,
     },
     {
-      type: "container",
-      children: [
-        {
-          type: "label",
-          label: "Email:",
-          style: styles.label,
-        },
-        {
-          type: "input",
-          name: "emailInput",
-          defaultValue: "",
-          placeholder: "Enter your email",
-          style: styles.input,
-        },
-      ],
+      type: "text",
+      title: "Password",
+      name: "password",
+      defaultValue: "",
+      placeholder: "Enter your password",
+      style: styles.input,
     },
   ];
 

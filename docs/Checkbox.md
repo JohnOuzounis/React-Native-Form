@@ -35,18 +35,9 @@ export default function App() {
 
   const options = [
     {
-      type: "container",
-      children: [
-        {
-          type: "label",
-          label: "I agree to the terms and conditions:",
-          style: { marginBottom: 10 },
-        },
-        {
-          type: "checkbox",
-          style: styles.checkboxContainer,
-        },
-      ],
+      type: "checkbox",
+      title: "I agree to the terms and conditions:",
+      style: styles.checkboxContainer,
     },
   ];
 
