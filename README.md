@@ -26,6 +26,7 @@ npm install https://github.com/JohnOuzounis/React-Native-Form.git
 
 - label: Renders a label component.
 - text: Renders a text input.
+- number: Renders a number input.
 - checkbox: Renders a checkbox input.
 - switch: Renders a toggle switch.
 - select: Renders a dropdown selector.

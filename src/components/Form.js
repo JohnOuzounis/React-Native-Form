@@ -12,6 +12,7 @@ import MultiDropdown from "./inputs/MultiDropdown";
 const map = {
   label: Label,
   text: Input,
+  number: (option, index, setRef) => Input(option, index, setRef, "numeric"),
   checkbox: Checkbox,
   switch: Switch,
   select: Dropdown,

@@ -26,18 +26,23 @@ const defaultStyle = StyleSheet.create({
   },
 });
 
+const handlers = {
+  default: (text) => text,
+  numeric: (number) => Number(number),
+};
+
 const _Input = forwardRef(
-  ({ title, styles, required, defaultValue, ...props }, ref) => {
-    const [value, setValue] = useState(defaultValue);
+  ({ title, styles, required, defaultValue, type, ...props }, ref) => {
+    const [value, setValue] = useState(String(defaultValue));
     const [errorMessage, setErrorMessage] = useState(null);
 
     const handleChange = (text) => {
-      setValue(text);
+      setValue(String(text));
     };
 
     useImperativeHandle(ref, () => ({
       getValue() {
-        return value;
+        return handlers[type](value);
       },
       setError(message) {
         setErrorMessage(message);
@@ -55,8 +60,9 @@ const _Input = forwardRef(
           value={value}
           onChangeText={handleChange}
           autoCorrect={false}
-          defaultValue={defaultValue}
+          defaultValue={String(defaultValue)}
           style={[defaultStyle.input, styles?.input]}
+          keyboardType={type}
           {...props}
         />
         {errorMessage && <Text style={styles?.error}>{errorMessage}</Text>}
@@ -65,8 +71,13 @@ const _Input = forwardRef(
   }
 );
 
-const Input = (option, index, setRef) => (
-  <_Input key={index} ref={(el) => setRef(option, el)} {...option} />
+const Input = (option, index, setRef, type = "default") => (
+  <_Input
+    key={index}
+    ref={(el) => setRef(option, el)}
+    {...option}
+    type={type}
+  />
 );
 
 export default Input;
