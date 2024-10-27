@@ -1,9 +1,7 @@
 {
-  "name": "react-native-form",
   "version": "1.0.1",
   "main": "./src/components/Form.js",
   "scripts": {
-    "build": "powershell -ExecutionPolicy Bypass -Command \"eas build -p android --profile production\"",
     "start": "expo start"
   },
   "dependencies": {
