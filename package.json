@@ -1,7 +1,7 @@
 {
   "name": "react-native-form",
   "version": "1.0.1",
-  "main": "./src/components/Form.js",
+  "main": "./index",
   "scripts": {
     "start": "expo start"
   },
