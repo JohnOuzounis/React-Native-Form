@@ -37,9 +37,10 @@
     "url": "https://github.com/JohnOuzounis/React-Native-Form.git"
   },
   "files": [
-    "src/components"
+    "src/components",
+    "index"
   ],
   "exports": {
-    ".": "./src/components/Form.js"
+    ".": "./index"
   }
 }
