@@ -1,7 +1,7 @@
 {
   "name": "react-native-form",
   "version": "1.0.1",
-  "main": "./index",
+  "main": "./index.js",
   "scripts": {
     "start": "expo start"
   },
@@ -38,9 +38,6 @@
   },
   "files": [
     "src/components",
-    "index"
-  ],
-  "exports": {
-    ".": "./index"
-  }
+    "index.js"
+  ]
 }
