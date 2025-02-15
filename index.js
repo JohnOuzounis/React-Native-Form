@@ -1,1 +1,5 @@
-export { default as Form } from "./src/components/Form";
+export * from './src/hooks/useForm';
+export {
+    registerCosmetic,
+    registerInput,
+} from './src/providers/formRegistry/FormRegistry';
