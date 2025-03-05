@@ -1,48 +1,220 @@
 # React-Native-Form
 
-The `Form` component is a flexible and reusable form builder for React Native applications. It allows the creation of forms using a set of options that define the various form elements, such as inputs, checkboxes, switches, dropdowns, and labels. The component is designed to handle references and retrieve form data efficiently.
+A powerful, flexible form-handling solution built on **React Hook Form** for **React Native**.
+
+## Features
+
+-   **React Hook Form Integration**: Uses `react-hook-form` for efficient form handling.
+-   **Dynamic Form Rendering**: Renders forms dynamically based on a `description` object.
+-   **Validation Support**: Provides field-level validation using functions.
+-   **Read-Only Mode**: Supports rendering fields in a non-editable state.
+-   **Custom Inputs & Cosmetics**: Supports custom input components and cosmetic elements through a registry.
+
+---
 
 ## Installation
 
-You can install the `Form` component from the GitHub repository:
-
-```bash
-npm install https://github.com/JohnOuzounis/React-Native-Form.git
+```sh
+npm install react-hook-form
 ```
 
-## Component Breakdown
+---
 
-`Form`
+## Usage
 
-- Props:
-  - `options`: An array of objects that define the structure and properties of the form elements.
-  - `validators`: An object with functions that take an argument and return `null` if it's valid or an error message.
-    - Each option can declare a `validators` array that contains keys of the validators object. If an option is invalid an error is thrown.
-- Functionality:
-  - Uses the forwardRef to expose a getFormData method, which retrieves the values of all form elements.
-  - Each form element type (e.g., label, input, checkbox) is mapped to its corresponding component for rendering.
+### 1. Define the Form Description
 
-### Supported Input Types
+The `description` object defines the structure of the form, including fields, validation rules, and default values.
 
-- label: Renders a label component.
-- text: Renders a text input.
-- number: Renders a number input.
-- checkbox: Renders a checkbox input.
-- switch: Renders a toggle switch.
-- select: Renders a dropdown selector.
-- multiselect: Renders a dropdown selector that allows for multiple selections.
-- container: Wraps child components in a container.
+```js
+const useTestForm = () => {
+    return {
+        children: [
+            {
+                type: 'label',
+                label: 'My Test Form',
+            },
+            {
+                type: 'text',
+                name: 'username',
+                alias: 'Username',
+                validation: {
+                    required: value => {
+                        if (value.trim() === '')
+                            return 'This field is required';
+                        return true;
+                    },
+                    minLength: value =>
+                        value.length >= 5 ||
+                        'Must be at least 5 characters long',
+                },
+            },
+            {
+                type: 'number',
+                name: 'phone',
+                alias: 'Phone',
+            },
+        ],
+        defaultValues: {
+            input: 'testUser',
+        },
+    };
+};
+```
 
-## Documentation
+### 2. Use the `useForm` Hook
 
-- [Container](./docs/Container.md)
-- [Label](./docs/Label.md)
-- [Input](./docs/Input.md)
-- [Checkbox](./docs/Checkbox.md)
-- [Switch](./docs/Switch.md)
-- [Dropdown](./docs/Dropdown.md)
-- [MultiDropdown](./docs/MultiDropdown.md)
+The `useForm` hook initializes the form and provides helper methods like `handleSubmit`, `watch`, and `updateDescription`.
+
+```js
+const Test = () => {
+    const description = useTestForm();
+    const { Form, handleSubmit, watch, updateDescription } = useForm(
+        description,
+        { styles }
+    );
+
+    const onSubmit = data => {
+        console.log(data);
+    };
+
+    return (
+        <View style={{ flex: 1, alignItems: 'center', padding: 20 }}>
+            <Form />
+            <Button onPress={handleSubmit(onSubmit)} title='Submit' />
+        </View>
+    );
+};
+```
+
+## API
+
+### `useForm(description, options)`
+
+| Parameter     | Type     | Description                                                          |
+| ------------- | -------- | -------------------------------------------------------------------- |
+| `description` | `Object` | The form structure including fields, validation, and default values. |
+| `options`     | `Object` | Optional settings like styles and form mode.                         |
+
+#### Returns:
+
+-   `{ Form, handleSubmit, watch, updateDescription }`
+
+### `watch(fieldName)`
+
+Watches a specific field value.
+
+### `handleSubmit(onSubmit)`
+
+Handles form submission.
+
+### `updateDescription(newDescription)`
+
+Updates the form dynamically.
+
+---
+
+## Customization
+
+You can register custom components using the `registerCosmetic` or `registerInput` function:
+
+```js
+useEffect(() => {
+    registerCosmetic('label2', {
+        component: () => <Text>Custom Label</Text>,
+    });
+});
+```
+
+### Creating Custom Inputs
+
+To create a custom input, follow the same structure as `InputField`. A custom input should:
+
+-   Use `Controller` for controlled inputs.
+-   Accept `rules` for validation.
+-   Display error messages dynamically.
+-   Accept `Label`, `defaultStyles`, and other common props.
+
+#### Props
+
+| Prop            | Type              | Description                                                                             | Required |
+| --------------- | ----------------- | --------------------------------------------------------------------------------------- | -------- |
+| `name`          | `string`          | Unique identifier for the input field. Used for form registration.                      | Yes      |
+| `rules`         | `Object`          | Validation rules from React Hook Form. E.g., `{ required: 'Message' }`.                 | No       |
+| `Label`         | `React.Component` | Component to render the input's label.                                                  | Yes      |
+| `Controller`    | `React.Component` | `Controller` component from `react-hook-form` for controlled inputs.                    | Yes      |
+| `classNames`    | `Object`          | Custom styles for parts of the input. Keys: `outer`, `wrap`, `label`, `input`, `error`. | No       |
+| `defaultValue`  | `string`          | Initial value of the input. Defaults to `''`.                                           | No       |
+| `control`       | `Object`          | Control object from `react-hook-form`'s `useForm` hook.                                 | Yes      |
+| `formState`     | `Object`          | Form state containing `errors` for validation messages.                                 | Yes      |
+| `defaultStyles` | `Object`          | Default styles provided by the form, merged with `classNames`.                          | No       |
+| `...otherProps` | `any`             | Additional props passed to the input (e.g., `type`, `placeholder`).                     | No       |
+
+##### Notes:
+
+-   **`classNames`**: Override styles for specific parts...
+
+#### Example custom input:
+
+```js
+const InputField = ({
+    name,
+    rules,
+    Label,
+    Controller,
+    classNames,
+    defaultValue = '',
+    control,
+    formState: { errors },
+    defaultStyles: formStyles,
+    ...props
+}) => {
+    return (
+        <View
+            style={Utils.classes(
+                formStyles.wrap,
+                defaultStyle.wrap,
+                classNames?.wrap
+            )}
+        >
+            <Label
+                className={Utils.classes(
+                    formStyles.label,
+                    defaultStyle.label,
+                    classNames?.label
+                )}
+            />
+            <Controller
+                name={name}
+                control={control}
+                rules={rules}
+                defaultValue={defaultValue}
+                render={({ field: { onChange, onBlur, value } }) => (
+                    <TextInput
+                        value={value}
+                        onChangeText={onChange}
+                        onBlur={onBlur}
+                        keyboardType={props.type}
+                        style={Utils.classes(
+                            formStyles.input,
+                            defaultStyle.input,
+                            classNames?.input,
+                            errors[name] && formStyles.inputError,
+                            errors[name] && defaultStyle.inputError,
+                            errors[name] && classNames?.inputError
+                        )}
+                    />
+                )}
+            />
+        </View>
+    );
+};
+```
+
+This ensures consistency and reusability across different input types.
+
+---
 
 ## License
 
-This project is **unlicensed**. You are free to use, modify, and distribute the code without any restrictions.
+MIT License
