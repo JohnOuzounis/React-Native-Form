@@ -1,6 +1,8 @@
 import { useFormContext as useReactFormContext } from 'react-hook-form';
 import { useInputs } from '../../providers/formRegistry/FormRegistry';
 import { Controller } from 'react-hook-form';
+import { Text, View } from 'react-native';
+import Utils from '../../utils/utils';
 
 const Renderer = ({ defaultStyles, readOnly, fieldConfig, ...props }) => {
     const { inputs, cosmetics } = useInputs();
@@ -39,24 +41,51 @@ const Renderer = ({ defaultStyles, readOnly, fieldConfig, ...props }) => {
             fieldConfig.value = reactFormContext.getValues(fieldConfig.name);
         }
 
+        const fieldErrors = reactFormContext.formState.errors;
+        const isVisible = fieldConfig.visible
+            ? fieldConfig.visible(reactFormContext.watch)
+            : true;
+        const isDisabled = fieldConfig.disabled?.(reactFormContext.watch);
+
         return (
-            <Component
-                {...fieldConfig}
-                {...reactFormContext}
-                rules={rules}
-                defaultStyles={defaultStyles}
-                Label={({ className }) => (
-                    <Label
-                        className={className}
-                        defaultStyles={defaultStyles}
-                        label={fieldConfig.alias}
+            isVisible && (
+                <View
+                    style={Utils.classes(
+                        defaultStyles.outer,
+                        fieldConfig.classNames?.outer
+                    )}
+                >
+                    <Component
+                        {...fieldConfig}
+                        {...reactFormContext}
                         rules={rules}
-                        required={fieldConfig.validation?.required}
-                        readOnly={readOnly}
+                        defaultStyles={defaultStyles}
+                        Label={({ className }) => (
+                            <Label
+                                className={className}
+                                defaultStyles={defaultStyles}
+                                label={fieldConfig.alias}
+                                rules={rules}
+                                required={fieldConfig.validation?.required}
+                                readOnly={readOnly}
+                            />
+                        )}
+                        Controller={Controller}
+                        disabled={isDisabled}
+                        visible={isVisible}
                     />
-                )}
-                Controller={Controller}
-            />
+                    {fieldErrors[fieldConfig.name] && (
+                        <Text
+                            style={Utils.classes(
+                                defaultStyles.error,
+                                fieldConfig.classNames?.error
+                            )}
+                        >
+                            {fieldErrors[fieldConfig.name].message}
+                        </Text>
+                    )}
+                </View>
+            )
         );
     }
 
