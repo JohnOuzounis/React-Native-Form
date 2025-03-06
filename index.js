@@ -1,4 +1,4 @@
-export * from './src/hooks/useForm';
+export { useForm } from './src/hooks/useForm';
 export {
     registerCosmetic,
     registerInput,
