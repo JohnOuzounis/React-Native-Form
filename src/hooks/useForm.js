@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { FormProvider, useForm as useReactHookForm } from 'react-hook-form';
 import Form from '../components/form/Form';
 
@@ -9,8 +9,9 @@ export const useForm = (description, options = {}) => {
         reValidateMode = 'onSubmit',
     } = options;
 
+    const [formDescription, setFormDescription] = useState(description);
     const reactHookForm = useReactHookForm({
-        defaultValues: description.defaultValues,
+        defaultValues: formDescription.defaultValues,
         mode,
         reValidateMode,
         shouldFocusError: true,
@@ -19,9 +20,15 @@ export const useForm = (description, options = {}) => {
 
     const updateDescription = (newDescription, options = {}) => {
         const { shouldValidate = false } = options;
-        const desc = { ...description, ...newDescription };
+        const updatedDescription = { ...formDescription, ...newDescription };
 
-        for (const [name, value] of Object.entries(desc.defaultValues)) {
+        setFormDescription(updatedDescription);
+
+        if (!updatedDescription.defaultValues) return;
+
+        for (const [name, value] of Object.entries(
+            updatedDescription.defaultValues
+        )) {
             if (reactHookForm.getValues(name) !== value) {
                 reactHookForm.setValue(name, value, {
                     shouldValidate: shouldValidate,
@@ -36,12 +43,12 @@ export const useForm = (description, options = {}) => {
                 React.createElement(FormProvider, reactHookForm, [
                     React.createElement(Form, {
                         key: 'form',
-                        description,
+                        description: formDescription,
                         readOnly,
                         classNames: styles,
                     }),
                 ]),
-        []
+        [formDescription]
     );
 
     return {
