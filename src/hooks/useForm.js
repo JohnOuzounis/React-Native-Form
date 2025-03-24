@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { FormProvider, useForm as useReactHookForm } from 'react-hook-form';
 import Form from '../components/form/Form';
 
@@ -36,6 +36,18 @@ export const useForm = (description, options = {}) => {
             }
         }
     };
+
+    useEffect(() => {
+        if (!formDescription.defaultValues) return;
+
+        for (const [name, value] of Object.entries(
+            formDescription.defaultValues
+        )) {
+            if (reactHookForm.getValues(name) !== value) {
+                reactHookForm.setValue(name, value, { shouldValidate: false });
+            }
+        }
+    }, [formDescription, reactHookForm]);
 
     const _Form = useMemo(
         () =>
