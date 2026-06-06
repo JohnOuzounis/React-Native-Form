@@ -96,24 +96,6 @@ const Test = () => {
 | `description` | `Object` | The form structure including fields, validation, and default values. |
 | `options`     | `Object` | Optional settings like styles and form mode.                         |
 
-#### Returns:
-
--   `{ Form, handleSubmit, watch, updateDescription }`
-
-### `watch(fieldName)`
-
-Watches a specific field value.
-
-### `handleSubmit(onSubmit)`
-
-Handles form submission.
-
-### `updateDescription(newDescription)`
-
-Updates the form dynamically.
-
----
-
 ## Customization
 
 You can register custom components using the `registerCosmetic` or `registerInput` function:
