@@ -4,12 +4,11 @@ import useForm from '../src/hooks/useForm';
 import { registerCosmetic } from '../src/providers/formRegistry/FormRegistry';
 import { Button, StyleSheet, Text, View } from 'react-native';
 
+registerCosmetic('label2', {
+    component: () => <Text>BOBO</Text>,
+});
+
 function App() {
-    useEffect(() => {
-        registerCosmetic('label2', {
-            component: () => <Text>BOBO</Text>,
-        });
-    });
     return <Test />;
 }
 const useDesc = () => {

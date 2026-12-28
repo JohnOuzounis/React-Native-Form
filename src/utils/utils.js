@@ -2,10 +2,7 @@ import { StyleSheet } from 'react-native';
 
 const Utils = {};
 
-Utils.classes = (...classes) => {
-    return classes.filter(Boolean).reduce((acc, style) => {
-        return { ...acc, ...StyleSheet.flatten(style) };
-    }, {});
-};
+// flatten() merges the whole list in one pass and skips falsy entries.
+Utils.classes = (...classes) => StyleSheet.flatten(classes) ?? {};
 
 export default Utils;
