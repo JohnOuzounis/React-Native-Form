@@ -1,10 +1,12 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { FormProvider, useForm as useReactHookForm } from 'react-hook-form';
 import Form from '../components/form/Form';
 
+const NO_STYLES = {};
+
 export const useForm = (description, options = {}) => {
     const {
-        styles = {},
+        styles = NO_STYLES,
         mode = 'onSubmit',
         reValidateMode = 'onSubmit',
     } = options;
@@ -17,56 +19,53 @@ export const useForm = (description, options = {}) => {
         shouldFocusError: true,
         shouldUnregister: false,
     });
+    const { getValues, setValue } = reactHookForm;
 
-    const updateDescription = (newDescription, options = {}) => {
-        const { shouldValidate = false } = options;
-        const updatedDescription = { ...formDescription, ...newDescription };
+    const latest = useRef(null);
+    latest.current = { reactHookForm, formDescription, styles };
 
-        setFormDescription(updatedDescription);
-
-        if (!updatedDescription.defaultValues) return;
-
-        for (const [name, value] of Object.entries(
-            updatedDescription.defaultValues
-        )) {
-            if (reactHookForm.getValues(name) !== value) {
-                reactHookForm.setValue(name, value, {
-                    shouldValidate: shouldValidate,
-                });
-            }
-        }
-    };
-
-    useEffect(() => {
-        if (!formDescription.defaultValues) return;
-
-        for (const [name, value] of Object.entries(
-            formDescription.defaultValues
-        )) {
-            if (reactHookForm.getValues(name) !== value) {
-                reactHookForm.setValue(name, value, { shouldValidate: false });
-            }
-        }
-    }, [formDescription, reactHookForm]);
-
-    const _Form = useMemo(
+    // One component identity for the lifetime of the hook, so inputs are
+    // updated in place instead of being remounted (and losing focus).
+    const [StableForm] = useState(
         () =>
-            ({ readOnly = false }) =>
-                React.createElement(FormProvider, reactHookForm, [
-                    React.createElement(Form, {
-                        key: 'form',
-                        description: formDescription,
-                        readOnly,
-                        classNames: styles,
-                    }),
-                ]),
-        [formDescription]
+            function HookForm({ readOnly = false }) {
+                const current = latest.current;
+                return (
+                    <FormProvider {...current.reactHookForm}>
+                        <Form
+                            description={current.formDescription}
+                            readOnly={readOnly}
+                            classNames={current.styles}
+                        />
+                    </FormProvider>
+                );
+            },
+    );
+
+    const updateDescription = useCallback(
+        (newDescription, { shouldValidate = false } = {}) => {
+            const updated = {
+                ...latest.current.formDescription,
+                ...newDescription,
+            };
+            latest.current.formDescription = updated;
+            setFormDescription(updated);
+
+            for (const [name, value] of Object.entries(
+                updated.defaultValues ?? {},
+            )) {
+                if (getValues(name) !== value) {
+                    setValue(name, value, { shouldValidate });
+                }
+            }
+        },
+        [getValues, setValue],
     );
 
     return {
         ...reactHookForm,
         updateDescription,
-        Form: _Form,
+        Form: StableForm,
     };
 };
 

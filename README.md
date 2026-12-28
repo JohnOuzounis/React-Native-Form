@@ -101,10 +101,9 @@ const Test = () => {
 You can register custom components using the `registerCosmetic` or `registerInput` function:
 
 ```js
-useEffect(() => {
-    registerCosmetic('label2', {
-        component: () => <Text>Custom Label</Text>,
-    });
+// Register once, outside of any component
+registerCosmetic('label2', {
+    component: () => <Text>Custom Label</Text>,
 });
 ```
 
